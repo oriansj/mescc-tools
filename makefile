@@ -81,6 +81,7 @@ clean:
 	./test/test11/cleanup.sh
 	./test/test12/cleanup.sh
 	./test/test13/cleanup.sh
+	./test/test14/cleanup.sh
 	$(MAKE) -C Kaem clean
 
 # A cleanup option we probably don't need
@@ -110,7 +111,8 @@ test: test0-binary \
 	test10-binary \
 	test11-binary \
 	test12-binary \
-	test13-binary | results
+	test13-binary \
+	test14-binary | results
 	./test.sh
 
 test0-binary: results hex2 get_machine | results
@@ -154,6 +156,9 @@ test12-binary: results hex2 M1 blood-elf get_machine | results
 
 test13-binary: results hex2 M1 blood-elf get_machine | results
 	test/test13/hello.sh
+
+test14-binary: results hex2 M1 get_machine | results
+	test/test14/hello.sh
 
 # Generate test answers
 .PHONY: Generate-test-answers
