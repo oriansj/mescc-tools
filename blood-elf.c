@@ -68,32 +68,33 @@ struct entry* jump_table;
 int count;
 char* entry;
 
-void consume_token(FILE* source_file, char* s)
+char* scratch;
+
+void storeLabel(FILE* source_file)
 {
 	int i = 0;
 	int c = fgetc(source_file);
 	require(EOF != c, "Can not have an EOF token\n");
 	do
 	{
-		s[i] = c;
+		scratch[i] = c;
 		i = i + 1;
 		require(max_string > i, "Token exceeds token length restriction\n");
 		c = fgetc(source_file);
 		if(EOF == c) break;
 	} while(!in_set(c, " \t\n>"));
-}
 
-void storeLabel(FILE* source_file)
-{
 	struct entry* entry = calloc(1, sizeof(struct entry));
-
-	/* Prepend to list */
+	require(NULL != entry, "Out of memory for label\n");
+	entry->name = calloc(i + 1, sizeof(char));
+	require(NULL != entry->name, "Out of memory for label name\n");
+	while(i > 0)
+	{
+		i = i - 1;
+		entry->name[i] = scratch[i];
+	}
 	entry->next = jump_table;
 	jump_table = entry;
-
-	/* Store string */
-	entry->name = calloc((max_string + 1), sizeof(char));
-	consume_token(source_file, entry->name);
 
 	count = count + 1;
 }
@@ -545,6 +546,8 @@ int main(int argc, char **argv)
 	setup_strings(ByteMode);
 
 	/* Get all of the labels */
+	scratch = calloc(max_string, sizeof(char));
+	require(NULL != scratch, "Out of memory for label buffer\n");
 	first_pass(input);
 
 	/* Reverse their order */
