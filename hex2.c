@@ -147,7 +147,7 @@ int main(int argc, char **argv)
 		}
 	}
 
-	if((Architecture == RISCV32) || (Architecture == RISCV64))
+	if((Architecture == AARM64) || (Architecture == RISCV32) || (Architecture == RISCV64))
 	{
 		/* Forcing me to use words instead of just byting into the problem */
 		InsaneArchitecture = TRUE;
